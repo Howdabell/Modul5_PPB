@@ -45,7 +45,7 @@ export default function SplashScreen({ onComplete }) {
 
   return (
     <div 
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 via-white to-blue-100 px-4 sm:px-6 transition-all duration-600 ease-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-br from-[#f9fafb] via-white to-[#f3f4f6] px-4 sm:px-6 transition-all duration-600 ease-out ${
         !fadeIn ? 'opacity-0 scale-95' : 'opacity-100 scale-100'
       } ${
         fadeOut ? 'opacity-0 scale-105' : ''
@@ -68,6 +68,38 @@ export default function SplashScreen({ onComplete }) {
       </div>
 
       <Footer fadeOut={fadeOut} fadeIn={fadeIn} />
+
+      {/* Custom CSS Animations untuk smooth transitions */}
+      <style jsx>{`
+        @keyframes fadeIn {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes fadeInUp {
+          from {
+            opacity: 0;
+            transform: translateY(20px);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0);
+          }
+        }
+
+        @keyframes pulse {
+          0%, 100% {
+            opacity: 1;
+          }
+          50% {
+            opacity: 0.7;
+          }
+        }
+      `}</style>
     </div>
   );
 }
